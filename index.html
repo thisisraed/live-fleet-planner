@@ -19,7 +19,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Live Fleet Planner">
-<title>Live Fleet Planner 0.9.92</title>
+<title>Live Fleet Planner 0.9.93</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1447,11 +1447,7 @@ function renderSettings(){
     </div>`;
   }).join("");
 
-  schedulePreviewEl.innerHTML=DAYS.map(d=>{
-    const x=db.settings.days[d.key];
-    const prefs=(x.preferences||[x.preference||"any"]).filter(Boolean).map(v=>PREFERENCES.find(p=>p.value===v)?.label||"Automatico");
-    return `<div class="schedule-chip ${x.enabled?"":"off"}"><strong>${d.name.slice(0,3)}</strong>${x.enabled?(prefs.length?prefs.join(" / "):"Automatico")+" · "+x.time:"Nessuna live"}</div>`;
-  }).join("");
+  renderSchedulePreview();
 
   scheduleSettingsEl.querySelectorAll(".day-enabled").forEach(el=>{
     el.addEventListener("change",()=>{
@@ -1460,6 +1456,17 @@ function renderSettings(){
       scheduleSettingsEl.querySelector(`.day-time[data-day="${day}"]`).disabled=!el.checked;
       const row=el.closest(".schedule-row");
       if(row){row.classList.toggle("enabled",el.checked);row.classList.toggle("disabled",!el.checked);}
+      // Persist immediately: switching to another tab calls renderAll() and rebuilds this form.
+      readSettingsForm();
+      persistScheduleSettingsDraft();
+      renderSchedulePreview();
+    });
+  });
+  scheduleSettingsEl.querySelectorAll(".day-preference,.day-time").forEach(el=>{
+    el.addEventListener("change",()=>{
+      readSettingsForm();
+      persistScheduleSettingsDraft();
+      renderSchedulePreview();
     });
   });
 }
@@ -1475,17 +1482,29 @@ function readSettingsForm(){
     db.settings.days[d.key]={enabled:!!enabled?.checked,preferences:unique.slice(0,3),preference:unique[0]||"any",time:time?.value||"20:00"};
   });
 }
+function persistScheduleSettingsDraft(){
+  normalizeCloud();
+  db.cloud.dirty=true;
+  localStorage.setItem(KEY,JSON.stringify(db));
+  scheduleCloudPush();
+}
+function renderSchedulePreview(){
+  normalizeSettings();
+  schedulePreviewEl.innerHTML=DAYS.map(d=>{
+    const x=db.settings.days[d.key];
+    const prefs=(x.preferences||[x.preference||"any"]).filter(Boolean).map(v=>PREFERENCES.find(p=>p.value===v)?.label||"Automatico");
+    return `<div class="schedule-chip ${x.enabled?"":"off"}"><strong>${d.name.slice(0,3)}</strong>${x.enabled?(prefs.length?prefs.join(" / "):"Automatico")+" · "+x.time:"Nessuna live"}</div>`;
+  }).join("");
+}
 function getActiveSchedule(){
+  normalizeSettings();
   const result=[];
   DAYS.forEach(d=>{
-    const enabledEl=scheduleSettingsEl.querySelector(`.day-enabled[data-day="${d.key}"]`);
-    const timeEl=scheduleSettingsEl.querySelector(`.day-time[data-day="${d.key}"]`);
-    if(enabledEl && enabledEl.checked){
-      const preferences=[0,1,2].map(i=>scheduleSettingsEl.querySelector(`.day-preference[data-day="${d.key}"][data-slot="${i}"]`)?.value||"").filter(Boolean);
-      const unique=[...new Set(preferences)];
-      if(!unique.length) unique.push("any");
-      result.push({day:d.key,name:d.name,enabled:true,preferences:unique,preference:unique[0],time:timeEl?.value||"20:00"});
-    }
+    const x=db.settings.days[d.key];
+    if(!x.enabled) return;
+    const preferences=[...new Set((x.preferences||[x.preference||"any"]).filter(Boolean))];
+    if(!preferences.length) preferences.push("any");
+    result.push({day:d.key,name:d.name,enabled:true,preferences,preference:preferences[0],time:x.time||"20:00"});
   });
   return result;
 }
@@ -2672,7 +2691,7 @@ function generateRotation(count=12,append=true){
 
   // Use the current settings form immediately.
   readSettingsForm();
-  localStorage.setItem(KEY,JSON.stringify(db));
+  persistScheduleSettingsDraft();
   renderSettings();
 
   const schedule=getActiveSchedule();
@@ -2727,16 +2746,15 @@ function regenerateCurrentMonth(){
     return;
   }
 
-  // Read the settings currently visible on screen.
+  // Capture and persist the form before deriving the monthly schedule.
+  // The generator reads the normalized database model, not checkbox DOM state.
+  readSettingsForm();
+  persistScheduleSettingsDraft();
   const schedule=getActiveSchedule();
   if(!schedule.length){
     alert("Non hai impostato nessun giorno di live. Vai in Impostazioni e seleziona almeno un giorno.");
     return;
   }
-
-  // Persist exactly what is currently visible.
-  readSettingsForm();
-  localStorage.setItem(KEY,JSON.stringify(db));
 
   const y=cursor.getFullYear();
   const m=cursor.getMonth();
