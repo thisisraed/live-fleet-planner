@@ -34,7 +34,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 34px;color:var(--muted);f
 <footer><div class="shell footer-inner"><span>LIVEFLIGHT · PUBLIC COMMUNITY PORTAL</span><span>POWERED BY LIVE FLEET PLANNER</span></div></footer>
 <div class="modal" id="detailModal" role="dialog" aria-modal="true"><div class="modal-box"><div class="modal-top"><h3 id="detailTitle">Flight details</h3><button class="close" id="closeDetail">CLOSE ✕</button></div><div id="detailBody"></div></div></div>
 <script>
-const FEED_URL="./schedule.json";
+const FEED_URL="../liveflight-schedule.json";
 let feed={events:[],updatedAt:null},activeFilter="upcoming";
 const $=id=>document.getElementById(id);
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
