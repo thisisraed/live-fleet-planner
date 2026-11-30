@@ -3927,8 +3927,14 @@ function openForToday(){
       lines.push("","• **"+label+"**　✅");
       dayEntries.forEach((live,index)=>{
         const aircraft=typeof getAircraft==="function"?getAircraft(live.aircraftId):null;
-        const description=safeText(live.title||aircraft?.name||"Live programmata");
-        lines.push(index===0?"　└ "+description:"　　↳ "+description);
+        const genericTitles=["live pianificata","live programmata",""];
+        const savedTitle=safeText(live.title);
+        const description=safeText((savedTitle&&!genericTitles.includes(savedTitle.toLocaleLowerCase("it"))?savedTitle:"")||aircraft?.name||"Live programmata");
+        const route=live.route||{};
+        const from=safeText(route.from||route.simbrief?.origin||route.simbrief?.from||"").toUpperCase();
+        const to=safeText(route.to||route.simbrief?.destination||route.simbrief?.to||"").toUpperCase();
+        const routeLabel=from&&to?" · "+from+" → "+to:(from?" · "+from+" → ?":(to?" · ? → "+to:""));
+        lines.push(index===0?"　└ "+description+routeLabel:"　　↳ "+description+routeLabel);
       });
     }
     return {text:lines.join("\n"),week};
