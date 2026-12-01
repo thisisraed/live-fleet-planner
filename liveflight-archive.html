@@ -188,7 +188,7 @@ function parseAirportCSVLine(line){
  out.push(value);return out;
 }
 function mergeAirportCSV(csv){
- const lines=csv.split(/\\r?\\n/);if(!lines.length)return 0;
+ const lines=csv.split(/\r?\n/);if(!lines.length)return 0;
  const header=parseAirportCSVLine(lines[0]),idx={ident:header.indexOf("ident"),lat:header.indexOf("latitude_deg"),lon:header.indexOf("longitude_deg")};
  if(idx.ident<0||idx.lat<0||idx.lon<0)throw new Error("AIRPORT DATA FORMAT INVALID");
  const found={};
