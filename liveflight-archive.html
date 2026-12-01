@@ -170,7 +170,8 @@ const dateOf=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?null:d};
 const fmtStamp=d=>new Intl.DateTimeFormat("it-IT",{weekday:"short",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}).format(d);
 const AIRPORTS={
  LIMC:[45.6306,8.7281],LIRF:[41.8003,12.2389],SABE:[-34.5592,-58.4156],SACO:[-31.3236,-64.208],LIRA:[41.7994,12.5949],LIMG:[44.0506,8.1274],
- KFLL:[26.0726,-80.1527],MUHA:[22.9892,-82.4091],LIPZ:[45.5053,12.3519],LICA:[38.9054,16.2423],LEBL:[41.2974,2.0833],LFLL:[45.7256,5.0811],LIML:[45.4451,9.2767],LFML:[43.4393,5.2214]
+ KFLL:[26.0726,-80.1527],MUHA:[22.9892,-82.4091],LIPZ:[45.5053,12.3519],LICA:[38.9054,16.2423],LEBL:[41.2974,2.0833],LFLL:[45.7256,5.0811],LIML:[45.4451,9.2767],LFML:[43.4393,5.2214],
+ EDDF:[50.0379,8.5622],EGLL:[51.4700,-0.4543],KDEN:[39.8561,-104.6737],KJAC:[43.6073,-110.7377]
 };
 let allEvents=[],activeRange="week",map=null,routeLayer=null,markerLayer=null;
 function initMap(){if(!window.L){$("mapNote").textContent="MAP LIBRARY UNAVAILABLE · CHECK CONNECTION";return}map=L.map("archiveMap",{scrollWheelZoom:false}).setView([35,12],3);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);routeLayer=L.layerGroup().addTo(map);markerLayer=L.layerGroup().addTo(map);setTimeout(()=>map.invalidateSize(),100)}
