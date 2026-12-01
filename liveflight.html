@@ -193,6 +193,6 @@ async function loadFeed(){try{const r=await fetch(FEED_URL+"?v="+Date.now(),{cac
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;renderSchedule()}));
 document.addEventListener("click",e=>{const b=e.target.closest("[data-detail]");if(b)openDetails(b.dataset.detail)});
 $("closeDetail").addEventListener("click",()=>$("detailModal").classList.remove("open"));$("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")e.target.classList.remove("open")});
-loadFeed();setInterval(loadFeed,60000);
+let feedLoading=false;const refreshFeed=async()=>{if(feedLoading||document.hidden)return;feedLoading=true;try{await loadFeed()}finally{feedLoading=false}};loadFeed();setInterval(refreshFeed,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFeed()});
 </script>
 </body></html>
