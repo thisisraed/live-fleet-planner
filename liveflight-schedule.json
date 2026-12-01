@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T00:09:22.703Z",
+  "updatedAt": "2026-12-01T00:09:43.130Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -539,7 +539,7 @@
       "sim": "MSFS 2024",
       "category": "Airliner",
       "from": "LIRF",
-      "to": "LEML",
+      "to": "LEMD",
       "route": "",
       "callsign": "",
       "distance": "",
