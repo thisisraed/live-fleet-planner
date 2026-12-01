@@ -173,7 +173,56 @@ const AIRPORTS={
  KFLL:[26.0726,-80.1527],MUHA:[22.9892,-82.4091],LIPZ:[45.5053,12.3519],LICA:[38.9054,16.2423],LEBL:[41.2974,2.0833],LFLL:[45.7256,5.0811],LIML:[45.4451,9.2767],LFML:[43.4393,5.2214],
  EDDF:[50.0379,8.5622],EGLL:[51.4700,-0.4543],KDEN:[39.8561,-104.6737],KJAC:[43.6073,-110.7377]
 };
+const AIRPORTS_DATA_URL="https://davidmegginson.github.io/ourairports-data/airports.csv";
+const AIRPORTS_CACHE_KEY="liveflight_airports_v1";
+const AIRPORTS_CACHE_TTL=7*24*60*60*1000;
 let allEvents=[],activeRange="week",map=null,routeLayer=null,markerLayer=null;
+function parseAirportCSVLine(line){
+ const out=[];let value="",quoted=false;
+ for(let i=0;i<line.length;i++){
+  const ch=line[i];
+  if(ch==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++}else quoted=!quoted}
+  else if(ch===","&&!quoted){out.push(value);value=""}
+  else value+=ch;
+ }
+ out.push(value);return out;
+}
+function mergeAirportCSV(csv){
+ const lines=csv.split(/\\r?\\n/);if(!lines.length)return 0;
+ const header=parseAirportCSVLine(lines[0]),idx={ident:header.indexOf("ident"),lat:header.indexOf("latitude_deg"),lon:header.indexOf("longitude_deg")};
+ if(idx.ident<0||idx.lat<0||idx.lon<0)throw new Error("AIRPORT DATA FORMAT INVALID");
+ const found={};
+ for(let i=1;i<lines.length;i++){
+  if(!lines[i])continue;
+  const row=parseAirportCSVLine(lines[i]),code=String(row[idx.ident]||"").trim().toUpperCase();
+  if(!/^[A-Z0-9]{4}$/.test(code))continue;
+  const lat=Number(row[idx.lat]),lon=Number(row[idx.lon]);
+  if(Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180)found[code]=[lat,lon];
+ }
+ Object.assign(AIRPORTS,found);return Object.keys(found).length;
+}
+async function loadAirportDatabase(){
+ let cachedAt=0;
+ try{
+  const cached=JSON.parse(localStorage.getItem(AIRPORTS_CACHE_KEY)||"null");
+  if(cached&&cached.data&&typeof cached.data==="object"){
+   Object.assign(AIRPORTS,cached.data);cachedAt=Number(cached.savedAt)||0;
+  }
+ }catch(e){}
+ renderMap();
+ if(Date.now()-cachedAt<AIRPORTS_CACHE_TTL)return;
+ try{
+  const response=await fetch(AIRPORTS_DATA_URL,{cache:"no-cache"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const count=mergeAirportCSV(await response.text());
+  try{localStorage.setItem(AIRPORTS_CACHE_KEY,JSON.stringify({savedAt:Date.now(),data:AIRPORTS}))}catch(e){}
+  $("mapNote").textContent="DATABASE AEROPORTI AGGIORNATO · "+count+" CODICI ICAO CARICATI";
+  renderMap();
+ }catch(error){
+  console.warn("Airport database update unavailable; using cached/local coordinates",error);
+  if(!cachedAt)$("mapNote").textContent="DATABASE AEROPORTI NON RAGGIUNGIBILE · USO COORDINATE DISPONIBILI";
+ }
+}
 function initMap(){if(!window.L){$("mapNote").textContent="MAP LIBRARY UNAVAILABLE · CHECK CONNECTION";return}map=L.map("archiveMap",{scrollWheelZoom:false}).setView([35,12],3);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);routeLayer=L.layerGroup().addTo(map);markerLayer=L.layerGroup().addTo(map);setTimeout(()=>map.invalidateSize(),100)}
 function inRange(e,range){if(range==="all")return true;const d=dateOf(e.date);if(!d)return false;const now=new Date(),days=range==="week"?7:range==="month"?30:365;return d>=new Date(now.getTime()-days*86400000)&&d<=now}
 function curvedRoute(a,b){
@@ -217,5 +266,5 @@ function renderMap(){
 function renderFilters(){document.querySelectorAll(".map-filter").forEach(b=>b.classList.toggle("active",b.dataset.range===activeRange))}
 async function loadArchive(){try{const r=await fetch(FEED_URL+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const x=await r.json();allEvents=(Array.isArray(x.events)?x.events:[]).filter(e=>e.status==="done").sort((a,b)=>new Date(b.date)-new Date(a.date));$("updatedAt").textContent=x.updatedAt?"LAST SYNC · "+fmtStamp(new Date(x.updatedAt))+" L":"ARCHIVE UPDATED AUTOMATICALLY";$("archiveCount").textContent=allEvents.length+" COMPLETED FLIGHTS";$("archiveList").innerHTML=allEvents.length?allEvents.map(e=>{const d=dateOf(e.date);return '<div class="archive-row"><div class="archive-date">'+(d?safe(fmtStamp(d)):"—")+'</div><div><div class="archive-title">'+safe(e.title||e.aircraft||"FLIGHT")+'</div><div class="archive-meta">'+safe(e.aircraft||"—")+' · '+safe(e.sim||"—")+(e.from||e.to?' · '+safe(e.from||"----")+' → '+safe(e.to||"----"):"")+'</div></div><span class="archive-status">COMPLETED</span></div>'}).join(""):'<div class="empty">NESSUNA LIVE COMPLETATA NELL’ARCHIVIO.</div>';renderMap()}catch(err){$("archiveList").innerHTML='<div class="empty">ARCHIVE TEMPORARILY UNAVAILABLE<br>RIPROVA TRA POCO.</div>';console.error(err)}}
 document.querySelectorAll(".map-filter").forEach(b=>b.addEventListener("click",()=>{activeRange=b.dataset.range;renderFilters();renderMap()}));
-initMap();loadArchive();setInterval(loadArchive,5000);
+initMap();loadAirportDatabase();loadArchive();setInterval(loadArchive,5000);
 </script></body></html>
