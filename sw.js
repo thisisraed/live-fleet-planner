@@ -1,4 +1,4 @@
-const CACHE = 'live-fleet-planner-shell-v0.9.80';
+const CACHE = 'live-fleet-planner-shell-v0.9.92';
 const APP_SHELL = [
   './',
   './index.html',
