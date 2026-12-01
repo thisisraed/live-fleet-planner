@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T00:06:58.807Z",
+  "updatedAt": "2026-12-01T00:09:15.256Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -535,11 +535,11 @@
       "title": "A350",
       "special": false,
       "aircraft": "A350",
-      "simbriefType": "",
+      "simbriefType": "A359",
       "sim": "MSFS 2024",
       "category": "Airliner",
-      "from": "",
-      "to": "",
+      "from": "LIRF",
+      "to": "LEML",
       "route": "",
       "callsign": "",
       "distance": "",
