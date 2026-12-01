@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T00:56:10.591Z",
+  "updatedAt": "2026-12-01T00:56:50.341Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -517,8 +517,8 @@
       "simbriefType": "A388",
       "sim": "MSFS 2024",
       "category": "Airliner",
-      "from": "",
-      "to": "",
+      "from": "EDDF",
+      "to": "EGGL",
       "route": "",
       "callsign": "",
       "distance": "",
