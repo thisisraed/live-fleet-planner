@@ -176,7 +176,7 @@ const AIRPORTS={
 const AIRPORTS_DATA_URL="https://davidmegginson.github.io/ourairports-data/airports.csv";
 const AIRPORTS_CACHE_KEY="liveflight_airports_v1";
 const AIRPORTS_CACHE_TTL=7*24*60*60*1000;
-let allEvents=[],activeRange="week",map=null,routeLayer=null,markerLayer=null;
+let allEvents=[],activeRange="week",map=null,routeLayer=null,markerLayer=null,mapUserInteracted=false,hasInitialMapFit=false;
 function parseAirportCSVLine(line){
  const out=[];let value="",quoted=false;
  for(let i=0;i<line.length;i++){
@@ -223,7 +223,7 @@ async function loadAirportDatabase(){
   if(!cachedAt)$("mapNote").textContent="DATABASE AEROPORTI NON RAGGIUNGIBILE · USO COORDINATE DISPONIBILI";
  }
 }
-function initMap(){if(!window.L){$("mapNote").textContent="MAP LIBRARY UNAVAILABLE · CHECK CONNECTION";return}map=L.map("archiveMap",{scrollWheelZoom:false}).setView([35,12],3);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);routeLayer=L.layerGroup().addTo(map);markerLayer=L.layerGroup().addTo(map);setTimeout(()=>map.invalidateSize(),100)}
+function initMap(){if(!window.L){$("mapNote").textContent="MAP LIBRARY UNAVAILABLE · CHECK CONNECTION";return}map=L.map("archiveMap",{scrollWheelZoom:false}).setView([35,12],3);map.getContainer().addEventListener("pointerdown",()=>{mapUserInteracted=true},{passive:true});map.getContainer().addEventListener("wheel",()=>{mapUserInteracted=true},{passive:true});map.getContainer().addEventListener("keydown",()=>{mapUserInteracted=true});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);routeLayer=L.layerGroup().addTo(map);markerLayer=L.layerGroup().addTo(map);setTimeout(()=>map.invalidateSize(),100)}
 function inRange(e,range){if(range==="all")return true;const d=dateOf(e.date);if(!d)return false;const now=new Date(),days=range==="week"?7:range==="month"?30:365;return d>=new Date(now.getTime()-days*86400000)&&d<=now}
 function curvedRoute(a,b){
  const dx=b[1]-a[1],dy=b[0]-a[0],distance=Math.hypot(dx,dy);
@@ -261,7 +261,7 @@ function renderMap(){
  });
  $("mapCount").textContent=plotted+" ROUTES · "+filtered.length+" COMPLETED FLIGHTS";
  $("mapNote").textContent=plotted?("VISUALIZZATE "+plotted+" ROTTE CON AEROPORTI MAPPATI · "+(filtered.length-plotted)+" VOLI SENZA COPPIA ICAO COMPLETA NON MOSTRATI"):"NESSUNA ROTTA CON ICAO COMPLETI NEL PERIODO SELEZIONATO";
- if(bounds.length)map.fitBounds(bounds,{padding:[45,45],maxZoom:5});
+ if(bounds.length&&!mapUserInteracted){map.fitBounds(bounds,{padding:[45,45],maxZoom:5});hasInitialMapFit=true;}
 }
 function renderFilters(){document.querySelectorAll(".map-filter").forEach(b=>b.classList.toggle("active",b.dataset.range===activeRange))}
 async function loadArchive(){try{const r=await fetch(FEED_URL+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const x=await r.json();allEvents=(Array.isArray(x.events)?x.events:[]).filter(e=>e.status==="done").sort((a,b)=>new Date(b.date)-new Date(a.date));$("updatedAt").textContent=x.updatedAt?"LAST SYNC · "+fmtStamp(new Date(x.updatedAt))+" L":"ARCHIVE UPDATED AUTOMATICALLY";$("archiveCount").textContent=allEvents.length+" COMPLETED FLIGHTS";$("archiveList").innerHTML=allEvents.length?allEvents.map(e=>{const d=dateOf(e.date);return '<div class="archive-row"><div class="archive-date">'+(d?safe(fmtStamp(d)):"—")+'</div><div><div class="archive-title">'+safe(e.title||e.aircraft||"FLIGHT")+'</div><div class="archive-meta">'+safe(e.aircraft||"—")+' · '+safe(e.sim||"—")+(e.from||e.to?' · '+safe(e.from||"----")+' → '+safe(e.to||"----"):"")+'</div></div><span class="archive-status">COMPLETED</span></div>'}).join(""):'<div class="empty">NESSUNA LIVE COMPLETATA NELL’ARCHIVIO.</div>';renderMap()}catch(err){$("archiveList").innerHTML='<div class="empty">ARCHIVE TEMPORARILY UNAVAILABLE<br>RIPROVA TRA POCO.</div>';console.error(err)}}
