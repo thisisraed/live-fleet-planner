@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T00:57:37.966Z",
+  "updatedAt": "2026-12-01T01:00:39.348Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -530,7 +530,7 @@
     },
     {
       "id": "uh3u3j0yn5rmx3x3937",
-      "date": "2026-12-01T20:30:00.000Z",
+      "date": "2026-12-02T20:30:00.000Z",
       "status": "planned",
       "title": "A350",
       "special": false,
