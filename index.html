@@ -1693,6 +1693,17 @@ async function publishPublicLiveFlight(token,source=db){
   if(!saved.commit?.sha)throw new Error("GitHub non ha restituito la conferma del commit del feed pubblico.");
   return data.events.length;
 }
+async function publishLiveFlightFromCloud(remote=null){
+  const c=githubConfig();
+  const latest=remote||await githubGetDatabase();
+  if(!latest.exists||latest.parseError)throw new Error(latest.parseError||"Database cloud non disponibile per pubblicare Flight Operations.");
+  const source=cloudUnwrap(latest.data);
+  if(!source||!Array.isArray(source.aircraft)||!Array.isArray(source.lives))throw new Error("Database cloud non compatibile: pubblicazione Flight Operations interrotta.");
+  const count=await publishPublicLiveFlight(c.token,source);
+  window._liveFlightPublicFeedCount=count;
+  window._liveFlightPublicFeedError="";
+  return count;
+}
 async function githubPushDatabase(){
   const c=githubConfig(); const current=await githubGetDatabase();
   let payload=cloudPayload();
@@ -1741,7 +1752,9 @@ async function syncNow(){
     if(!remote.exists){await githubPushDatabase();cloudStatusEl.textContent=liveFlightPublishStatus("✓ SYNCED · database creato");cloudStatusEl.style.color="var(--ok)";return true;}
     if(db.cloud.dirty){await githubPushDatabase();cloudStatusEl.textContent=liveFlightPublishStatus(`✓ SYNCED · ${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}`);cloudStatusEl.style.color="var(--ok)";return true;}
     cloudApplyRemote(remote);
-    cloudStatusEl.textContent=`✓ UP TO DATE · ${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}`;cloudStatusEl.style.color="var(--ok)";return true;
+    try{await publishLiveFlightFromCloud(remote);cloudStatusEl.textContent=liveFlightPublishStatus(`✓ UP TO DATE · ${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}`);}
+    catch(feedError){window._liveFlightPublicFeedError=feedError.message;cloudStatusEl.textContent=liveFlightPublishStatus("✓ DATABASE UP TO DATE");}
+    cloudStatusEl.style.color="var(--ok)";return true;
   }catch(e){cloudStatusEl.textContent=`SYNC ERROR · ${e.message}`;cloudStatusEl.style.color="var(--danger)";alert(`Sincronizzazione non completata.\n\n${e.message}`);return false;}
   finally{syncNowBtnEl.disabled=false;}
 }
@@ -3189,12 +3202,16 @@ async function pollCloudDatabase(){
     const remote=await githubGetDatabase();if(!remote.exists)return;
     if(remote.sha===db.cloud.remoteSha){if(db.cloud.dirty)scheduleCloudPush();return;}
     if(db.cloud.dirty){cloudStatusEl.textContent="MERGING CLOUD CHANGES…";await githubPushDatabase();cloudStatusEl.textContent=liveFlightPublishStatus("✓ SYNCED · modifiche unite");}
-    else{cloudApplyRemote(remote);cloudStatusEl.textContent=`✓ CLOUD UPDATED · ${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}`;}
+    else{
+      cloudApplyRemote(remote);
+      try{await publishLiveFlightFromCloud(remote);cloudStatusEl.textContent=liveFlightPublishStatus(`✓ CLOUD UPDATED · ${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}`);}
+      catch(feedError){window._liveFlightPublicFeedError=feedError.message;cloudStatusEl.textContent=liveFlightPublishStatus("✓ CLOUD UPDATED");}
+    }
     cloudStatusEl.style.color="var(--ok)";
   }catch(e){console.error("Cloud polling:",e);cloudStatusEl.textContent=`SYNC ERROR · ${e.message}`;cloudStatusEl.style.color="var(--danger)";}
   finally{cloudPollBusy=false;}
 }
-setInterval(pollCloudDatabase,15000);
+setInterval(pollCloudDatabase,8000);
 setInterval(()=>{const autoDone=autoCompletePastLives();if(autoDone){normalizeCloud();db.cloud.dirty=true;localStorage.setItem(KEY,JSON.stringify(db));scheduleCloudPush();renderAll();}},60000);
 exportBtnEl.onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="live-fleet-planner-backup.json";a.click();URL.revokeObjectURL(a.href)}
 importBtnEl.onclick=()=>importFileEl.click();
