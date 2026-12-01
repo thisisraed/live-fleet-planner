@@ -196,7 +196,7 @@ function mergeAirportCSV(csv){
   if(!lines[i])continue;
   const row=parseAirportCSVLine(lines[i]),code=String(row[idx.ident]||"").trim().toUpperCase();
   if(!/^[A-Z0-9]{4}$/.test(code))continue;
-  const lat=Number(row[idx.lat]),lon=Number(row[idx.lon]);
+  if(!row[idx.lat]||!row[idx.lon])continue;const lat=Number(row[idx.lat]),lon=Number(row[idx.lon]);
   if(Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180)found[code]=[lat,lon];
  }
  Object.assign(AIRPORTS,found);return Object.keys(found).length;
