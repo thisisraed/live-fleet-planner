@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T10:21:49.296Z",
+  "updatedAt": "2026-12-01T10:21:56.655Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -529,27 +529,6 @@
       "briefingUrl": ""
     },
     {
-      "id": "uh3u3j0yn5rmx3x3937",
-      "date": "2026-12-01T20:30:00.000Z",
-      "status": "planned",
-      "title": "A350",
-      "special": false,
-      "aircraft": "A350",
-      "simbriefType": "A359",
-      "sim": "MSFS 2024",
-      "category": "Airliner",
-      "from": "LIRF",
-      "to": "LEMD",
-      "route": "",
-      "callsign": "",
-      "distance": "",
-      "ete": "",
-      "cruise": "",
-      "alternate": "",
-      "fuelBlock": "",
-      "briefingUrl": ""
-    },
-    {
       "id": "2ndsfeaeuyemx3x3937",
       "date": "2026-12-03T20:30:00.000Z",
       "status": "planned",
@@ -561,6 +540,27 @@
       "category": "Elicottero",
       "from": "",
       "to": "",
+      "route": "",
+      "callsign": "",
+      "distance": "",
+      "ete": "",
+      "cruise": "",
+      "alternate": "",
+      "fuelBlock": "",
+      "briefingUrl": ""
+    },
+    {
+      "id": "uh3u3j0yn5rmx3x3937",
+      "date": "2026-12-04T20:30:00.000Z",
+      "status": "planned",
+      "title": "A350",
+      "special": false,
+      "aircraft": "A350",
+      "simbriefType": "A359",
+      "sim": "MSFS 2024",
+      "category": "Airliner",
+      "from": "LIRF",
+      "to": "LEMD",
       "route": "",
       "callsign": "",
       "distance": "",
