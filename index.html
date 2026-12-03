@@ -1136,7 +1136,7 @@ code,pre,.route-line,.route-card,.stat,.flight-data,.mono,.callsign,.time,.date,
   <button class="tab" data-view="fleet">FLEET</button>
   <button class="tab" data-view="calendar">CALENDAR</button>
   <button class="tab" data-view="rotation">ROTATION</button>
-  <button class="tab" data-view="routes">ROUTES</button>
+  <button class="tab" data-view="routes">COMMUNITY</button>
 </nav>
 
 <main>
@@ -1199,9 +1199,12 @@ code,pre,.route-line,.route-card,.stat,.flight-data,.mono,.callsign,.time,.date,
 </section>
 
 <section id="routes" class="view">
-  <div class="ois-page-head"><div><div class="ois-page-title">ROUTES</div><div class="ois-page-sub">ROUTE MANAGEMENT · FLIGHT PLANNING</div></div><div class="ois-page-index">ROUTES</div></div>
-  <div class="ois-panel"><div class="ois-panel-head"><span>SAVED ROUTES</span></div><div id="routesPageHost"></div></div>
-  <div class="ois-panel community-inbox-panel"><div class="ois-panel-head"><span>COMMUNITY REQUEST INBOX</span><button type="button" class="ois-button secondary community-refresh" onclick="loadCommunityInbox(true)">↻ REFRESH</button></div><div class="community-inbox-copy">COMMUNITY ROUTE SUGGESTIONS · REVIEW, SCHEDULE OR ARCHIVE</div><div id="communityRequestsInboxHost"><div class="ois-empty">LOADING COMMUNITY REQUESTS…</div></div></div>
+  <div class="ois-page-head"><div><div class="ois-page-title">COMMUNITY REQUESTS</div><div class="ois-page-sub">COMMUNITY FLIGHT IDEAS · REVIEW, SCHEDULE & MODERATION</div></div><div class="ois-page-index">COMMUNITY / 05</div></div>
+  <div class="ois-panel community-inbox-panel community-dedicated-page">
+    <div class="ois-panel-head"><span>INCOMING COMMUNITY SUGGESTIONS</span><button type="button" class="ois-button secondary community-refresh" onclick="loadCommunityInbox(true)">↻ REFRESH</button></div>
+    <div class="community-inbox-copy">PUBLIC FLIGHT OPERATIONS SUBMISSIONS · SORTED BY COMMUNITY LIKES</div>
+    <div id="communityRequestsInboxHost"><div class="ois-empty">LOADING COMMUNITY REQUESTS…</div></div>
+  </div>
 </section>
 
 <section id="settings" class="view">
@@ -3240,46 +3243,10 @@ function addCommunityRequestToSchedule(id){
 }
 
 function renderOISExtraPages(){
-  const rh=document.getElementById('routesPageHost');
+  // Community requests now own the entire Routes view.
+  loadCommunityInbox(false);
   const sh=document.getElementById('simbriefPageHost');
   const oh=document.getElementById('simbriefOFPHost');
-  if(rh){
-    const lives=[...db.lives].sort((a,b)=>new Date(a.date)-new Date(b.date));
-    const withRoute=lives.filter(l=>l.route && (l.route.from||l.route.to||l.route.route));
-    const withoutRoute=lives.filter(l=>!(l.route && (l.route.from||l.route.to||l.route.route)) && l.status==='planned');
-    const routeCard=l=>{
-      const a=getAircraft(l.aircraftId);
-      const from=l.route?.from||'----';
-      const to=l.route?.to||'----';
-      const route=l.route?.route||'';
-      const wp=l.route?.waypoints?.length||0;
-      const sb=l.route?.simbrief;
-      const special=l.special?'<span class="routes-special">SPECIALE</span>':'';
-      const status=sb?.importedAt?'OFP IMPORTED':(route?'MANUAL ROUTE':'AIRPORTS ONLY');
-      return `<div class="route-record">
-        <div class="route-record-top">
-          <div class="route-record-date"><strong>${esc(longDate(l.date))}</strong><span>${esc(l.title||'LIVE')} ${special}</span></div>
-          <div class="route-record-aircraft"><strong>${aircraftName(a?.name,"AIRCRAFT")}</strong><span>${esc(a?.simulator||'')}</span></div>
-          <button class="ois-button secondary route-edit-btn" onclick="routeForLive('${l.id}')">EDIT ROUTE</button>
-        </div>
-        <div class="route-record-main">
-          <div class="route-airport"><span>DEPARTURE</span><strong>${esc(from)}</strong><small>${esc(airportName(from)||'')}</small></div>
-          <div class="route-arrow">──────── ✈ ────────</div>
-          <div class="route-airport arrival"><span>ARRIVAL</span><strong>${esc(to)}</strong><small>${esc(airportName(to)||'')}</small></div>
-        </div>
-        <div class="route-record-data">
-          <div><span>ROUTE</span><strong>${esc(route||'NO ROUTE STRING')}</strong></div>
-          <div><span>WAYPOINTS</span><strong>${wp||'—'}</strong></div>
-          <div><span>FUEL</span><strong>${esc(sb?.fuelBlock||'—')}</strong></div>
-          <div><span>AIR TIME</span><strong>${esc(sb?.airTime||sb?.ete||'—')}</strong></div>
-          <div><span>STATUS</span><strong class="${sb?.importedAt?'ok':'cyan'}">${status}</strong></div>
-        </div>
-      </div>`;
-    };
-    const pending=withoutRoute.map(l=>{const a=getAircraft(l.aircraftId);return `<div class="route-pending-row"><span>${esc(longDate(l.date))}</span><strong>${aircraftName(a?.name,"AIRCRAFT")}</strong><span>${l.special?'<span class="routes-special">SPECIALE</span>':''}</span><button class="ois-button secondary" onclick="routeForLive('${l.id}')">+ ADD ROUTE</button></div>`}).join('');
-    rh.innerHTML=`${withRoute.length?withRoute.map(routeCard).join(''):'<div class="ois-empty routes-empty">NO SAVED ROUTES</div>'}${withoutRoute.length?`<div class="routes-subhead"><span>PLANNED FLIGHTS WITHOUT ROUTE</span><span>${withoutRoute.length} PENDING</span></div><div class="route-pending">${pending}</div>`:''}`;
-    loadCommunityInbox(false);
-  }
   if(sh){
     sh.innerHTML=`<div class="ois-data-row"><span>USERNAME</span><strong>${esc(db.settings?.simbrief?.username||'—')}</strong></div><div class="ois-data-row"><span>PILOT ID</span><strong>${esc(db.settings?.simbrief?.pilotId||'—')}</strong></div><div class="ois-hint">SIMBRIEF DISPATCH REDIRECT IS READY FOR USE.</div>`;
   }
@@ -4645,7 +4612,9 @@ button,.tab{font-weight:400!important}
 }
 
 /* Community flight-request inbox */
-.community-inbox-panel{margin-top:14px}
+.community-inbox-panel{margin-top:0}
+.community-dedicated-page{min-height:320px}
+.community-dedicated-page #communityRequestsInboxHost{min-height:260px}
 .community-inbox-copy{padding:9px 12px;border-bottom:1px solid #3b464a;color:#8e9a9e;font:8px 'Roboto Mono',monospace;letter-spacing:.1em}
 .community-refresh{min-width:94px!important;width:94px!important;height:28px!important;padding:0 6px!important;font-size:8px!important}
 .community-inbox-card{border:1px solid #4e5a5f;background:#111719;margin:10px;overflow:hidden}
