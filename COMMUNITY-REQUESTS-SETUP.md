@@ -20,8 +20,8 @@ The Routes inbox uses the GitHub token already saved locally in Live Fleet Plann
 ## Behaviour and limits
 
 - Visitors do not need a GitHub account.
-- Visitors can submit one suggestion per browser every 24 hours and like each request once per browser.
-- Browser-based limits are deterrents, not strong identity verification; clearing browser storage or using another browser can bypass them.
+- Visitors can submit multiple suggestions; there is no daily submission cap. A technical request-rate limit helps discourage automated bursts. Each browser can like each request once.
+- An optional nickname (up to 30 characters) is stored with each suggestion and displayed publicly. Older submissions without a nickname appear as ANONYMOUS.
 - Removing a suggestion is a soft archive: it disappears from the public board but remains in the private JSON history.
 - The API accepts ICAO/IATA-like airport identifiers of 3–4 alphanumeric characters; the form labels them as ICAO.
 
