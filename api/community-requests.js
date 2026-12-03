@@ -109,7 +109,7 @@ module.exports=async function handler(req,res){
       if(!visitor)return send(res,400,{error:"invalid_visitor"});
       if(action==="create"){
         const from=String(body.from||"").trim().toUpperCase(),to=String(body.to||"").trim().toUpperCase();
-        const nickname=String(body.nickname||"").replace(/[\\u0000-\\u001F\\u007F]/g,"").trim().slice(0,30);
+        const nickname=String(body.nickname||"").replace(/[\x00-\x1F\x7F]/g,"").trim().slice(0,30);
         const aircraft=String(body.aircraft||"").trim().slice(0,80),notes=String(body.notes||"").trim().slice(0,500);
         if(!/^[A-Z0-9]{3,4}$/.test(from)||!/^[A-Z0-9]{3,4}$/.test(to)||from===to)
           return send(res,400,{error:"invalid_route",message:"Enter two different 3- or 4-character airport codes."});
