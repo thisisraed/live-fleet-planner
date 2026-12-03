@@ -3186,11 +3186,11 @@ async function loadCommunityInbox(force=false){
     host.innerHTML='<div class="ois-empty community-empty">COMMUNITY API UNAVAILABLE<br><span>'+esc(e.message)+'</span></div>';
   }finally{communityInboxBusy=false;}
 }
-async function moderateCommunityRequest(id,action){
+async function moderateCommunityRequest(id,action,askConfirm=true){
   const token=getGitHubToken();
-  if(!token){alert("Configura prima il GitHub Access Token in Settings → Cloud Database · GitHub.");return false;}
+  if(!token){alert("Per moderare le proposte serve il GitHub Access Token salvato in Settings → Cloud Database · GitHub su questo dispositivo.");return false;}
   const labels={used:"marcare questa proposta come utilizzata",remove:"rimuovere questa proposta dalla inbox"};
-  if(!confirm("Confermi di "+(labels[action]||"aggiornare questa proposta")+"?"))return false;
+  if(askConfirm&&!confirm("Confermi di "+(labels[action]||"aggiornare questa proposta")+"?"))return false;
   try{
     const r=await fetch(COMMUNITY_API_URL,{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({id,action})});
     let data={};try{data=await r.json()}catch(e){}
@@ -3202,6 +3202,15 @@ async function moderateCommunityRequest(id,action){
 function addCommunityRequestToSchedule(id){
   const request=communityInboxData.find(x=>x.id===id);
   if(!request)return;
+  const alreadyScheduled=db.lives.find(x=>x.communityRequestId===id);
+  if(alreadyScheduled){
+    const aircraft=getAircraft(alreadyScheduled.aircraftId);
+    const date=longDate(alreadyScheduled.date);
+    if(confirm("Questa proposta è già presente nel calendario ("+date+" · "+(aircraft?.name||"aeromobile non disponibile")+"). Vuoi soltanto marcarla come utilizzata?")){
+      moderateCommunityRequest(id,"used",false);
+    }
+    return;
+  }
   if(!db.aircraft.length){alert("Aggiungi prima almeno un aereo alla flotta.");return;}
   const options=db.aircraft.slice().sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""))).map(a=>'<option value="'+esc(a.id)+'">'+aircraftName(a.name)+(a.simulator?" · "+esc(a.simulator):a.sim?" · "+esc(a.sim):"")+'</option>').join("");
   const today=localDateKey(new Date());
@@ -3217,11 +3226,16 @@ function addCommunityRequestToSchedule(id){
     e.preventDefault();
     const f=new FormData(form),date=String(f.get("date")||""),aircraftId=String(f.get("aircraftId")||"");
     if(!date||!aircraftId)return;
-    db.lives.push({id:uid(),date:new Date(date+"T20:00:00").toISOString(),aircraftId,title:"",status:"planned",special:false,preference:"any",source:"community",communityRequestId:id,route:{from:String(request.from||"").toUpperCase(),to:String(request.to||"").toUpperCase(),route:""}});
+    const liveId=uid();
+    db.lives.push({id:liveId,date:new Date(date+"T20:00:00").toISOString(),aircraftId,title:"",status:"planned",special:false,preference:"any",source:"community",communityRequestId:id,route:{from:String(request.from||"").toUpperCase(),to:String(request.to||"").toUpperCase(),route:""}});
     normalizeLiveRoutes();
     save("✓ Live aggiunta alla programmazione");
     closeModal();
-    await moderateCommunityRequest(id,"used");
+    const moderated=await moderateCommunityRequest(id,"used",false);
+    if(!moderated){
+      saveStatusEl.textContent="LIVE SALVATA · community request ancora da archiviare";
+      saveStatusEl.style.color="var(--warn)";
+    }
   };
 }
 
