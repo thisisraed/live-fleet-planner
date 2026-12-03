@@ -240,6 +240,7 @@ let communityRequests=[],communityLoading=false;
 let feed={events:[],updatedAt:null},activeFilter="upcoming";
 
 function communityEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function communityUserError(error){const m=String(error?.message||error||"");return /GITHUB_TOKEN|github_token_invalid|server_not_configured|GitHub API 401/i.test(m)?"La bacheca community è temporaneamente non disponibile. Riprova più tardi.":m;}
 function communityVisitorId(){
   try{
     let id=localStorage.getItem(COMMUNITY_VISITOR_KEY);
@@ -276,7 +277,7 @@ async function loadCommunityRequests(){
     communityRequests=Array.isArray(data.requests)?data.requests:[];
     renderCommunityRequests();
   }catch(e){
-    if(host)host.innerHTML='<div class="community-empty">COMMUNITY BOARD TEMPORARILY UNAVAILABLE<br><span>'+communityEscape(e.message)+'</span></div>';
+    if(host)host.innerHTML='<div class="community-empty">COMMUNITY BOARD TEMPORARILY UNAVAILABLE<br><span>'+communityEscape(communityUserError(e))+'</span></div>';
     console.warn("Community requests:",e);
   }finally{communityLoading=false;}
 }
@@ -294,7 +295,7 @@ async function submitCommunityRequest(e){
     $("communityRequestForm").reset();
     status.textContent="✓ PROPOSAL PUBLISHED · IT IS NOW VISIBLE ON THE COMMUNITY BOARD";
     await loadCommunityRequests();
-  }catch(e){status.textContent="⚠ "+e.message;}
+  }catch(e){status.textContent="⚠ "+communityUserError(e);}
   finally{button.disabled=false;button.textContent="PUBLISH SUGGESTION ↗";}
 }
 async function voteCommunityRequest(id,button){
@@ -305,7 +306,7 @@ async function voteCommunityRequest(id,button){
     let data={};try{data=await r.json()}catch(e){}
     if(!r.ok)throw new Error(data.message||data.error||("HTTP "+r.status));
     await loadCommunityRequests();
-  }catch(e){button.disabled=false;button.textContent="LIKE";$("communityFormStatus").textContent="⚠ "+e.message;}
+  }catch(e){button.disabled=false;button.textContent="LIKE";$("communityFormStatus").textContent="⚠ "+communityUserError(e);}
 }
 
 const $=id=>document.getElementById(id);
