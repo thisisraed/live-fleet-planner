@@ -96,7 +96,7 @@ module.exports=async function handler(req,res){
     if(req.method!=="GET")body=await bodyOf(req);
     const token=process.env.GITHUB_TOKEN;
     if(req.method==="GET"){
-      if(!token)return send(res,503,{error:"server_not_configured",message:"Configure GITHUB_TOKEN in Vercel."});
+      if(!token)return send(res,503,{error:"server_not_configured",message:"Community service is temporarily unavailable. Please try again later."});
       const visitor=vhash(query(req).get("visitorId")),store=await read(token);
       const list=store.doc.requests.filter(x=>x&&x.status==="open")
         .sort((a,b)=>(b.votes||[]).length-(a.votes||[]).length||String(b.createdAt).localeCompare(String(a.createdAt)))
@@ -104,7 +104,7 @@ module.exports=async function handler(req,res){
       return send(res,200,{updatedAt:store.doc.updatedAt||null,requests:list});
     }
     if(req.method==="POST"){
-      if(!token)return send(res,503,{error:"server_not_configured",message:"Configure GITHUB_TOKEN in Vercel."});
+      if(!token)return send(res,503,{error:"server_not_configured",message:"Community service is temporarily unavailable. Please try again later."});
       const action=String(body.action||""),visitor=vhash(body.visitorId);
       if(!visitor)return send(res,400,{error:"invalid_visitor"});
       if(action==="create"){
@@ -152,7 +152,7 @@ module.exports=async function handler(req,res){
     console.error("community-requests:",e.message);
     if(e.message==="Request body too large.")return send(res,413,{error:"payload_too_large"});
     if(e.status===401&&e.message.includes("GitHub API 401")&&e.message.includes("Bad credentials"))
-      return send(res,503,{error:"github_token_invalid",message:"The GITHUB_TOKEN stored in Vercel is invalid. Replace it in Project Settings → Environment Variables."});
+      return send(res,503,{error:"github_token_invalid",message:"Community service is temporarily unavailable. Please try again later."});
     if(e.status===401||e.status===403)return send(res,e.status,{error:"admin_authorization_failed",message:e.message});
     if(e.status===409||e.status===422)return send(res,409,{error:"write_conflict",message:e.message});
     return send(res,500,{error:"request_failed",message:e.message});
