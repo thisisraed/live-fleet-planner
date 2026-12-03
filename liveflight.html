@@ -190,6 +190,10 @@ footer{border-top:1px solid #596267;padding:18px 0 24px;color:#aeb7ba;font:400 9
 @media(max-width:850px){.community-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.navlinks{max-width:100%;overflow-x:auto;scrollbar-width:none}.navlinks::-webkit-scrollbar{display:none}.navlinks a{flex:0 0 auto}.community-route-fields{grid-template-columns:1fr 1fr}.community-panel-head{font-size:9px}.community-request-route strong{font-size:18px}}
 
+
+.community-request-author{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 12px;border-bottom:1px solid #374247;background:#10181c}
+.community-request-author span{color:#77858b;font:7px var(--mono);letter-spacing:.12em}
+.community-request-author strong{color:#d6e0e3;font:9px var(--mono);font-weight:400;text-align:right;overflow-wrap:anywhere}
 </style><link rel="stylesheet" href="./shared-header.css?v=0.9.128">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""></head>
 <body>
@@ -208,6 +212,7 @@ footer{border-top:1px solid #596267;padding:18px 0 24px;color:#aeb7ba;font:400 9
       <div class="community-panel-head"><span>SUBMIT A FLIGHT IDEA</span><span>01 / INPUT</span></div>
       <p class="community-intro">Hai una rotta che vorresti vedere in una delle prossime live? Suggeriscila qui. La proposta entrerà nella bacheca e potrà ricevere like dagli altri utenti.</p>
       <form id="communityRequestForm" class="community-form">
+        <label>NICKNAME · OPTIONAL <input id="communityNickname" name="nickname" maxlength="30" placeholder="Il tuo nickname" autocomplete="nickname"></label>
         <div class="community-route-fields">
           <label>DEPARTURE · ICAO<input id="communityFrom" name="from" maxlength="4" minlength="3" pattern="[A-Za-z0-9]{3,4}" placeholder="LIMC" required autocomplete="off"></label>
           <label>ARRIVAL · ICAO<input id="communityTo" name="to" maxlength="4" minlength="3" pattern="[A-Za-z0-9]{3,4}" placeholder="EGLL" required autocomplete="off"></label>
@@ -215,7 +220,7 @@ footer{border-top:1px solid #596267;padding:18px 0 24px;color:#aeb7ba;font:400 9
         <label>SUGGESTED AIRCRAFT <input id="communityAircraft" name="aircraft" maxlength="80" placeholder="A350, C-130, Global 6000…" autocomplete="off"></label>
         <label>NOTES <textarea id="communityNotes" name="notes" maxlength="500" rows="3" placeholder="Una breve motivazione, un evento particolare o un dettaglio interessante…"></textarea></label>
         <button class="action community-submit-button" type="submit" id="communitySubmit">PUBLISH SUGGESTION ↗</button>
-        <div id="communityFormStatus" class="community-status">Una proposta per browser ogni 24 ore. Non servono account o dati personali.</div>
+        <div id="communityFormStatus" class="community-status">Puoi inviare tutte le proposte che vuoi. Il nickname è facoltativo; non serve un account.</div>
       </form>
     </div>
     <div class="community-panel community-board">
@@ -257,6 +262,7 @@ function renderCommunityRequests(){
     const notes=r.notes?communityEscape(r.notes):"";
     const liked=!!r.liked;
     return '<article class="community-request-card">'+
+      '<div class="community-request-author"><span>SUGGESTED BY</span><strong>'+communityEscape(r.nickname||"ANONYMOUS")+'</strong></div>'+
       '<div class="community-request-main"><div class="community-request-rank">'+String(i+1).padStart(2,"0")+'</div>'+
       '<div class="community-request-route"><div><span>FROM</span><strong>'+communityEscape(r.from)+'</strong></div><b>→</b><div><span>TO</span><strong>'+communityEscape(r.to)+'</strong></div></div></div>'+
       '<div class="community-request-aircraft"><span>AIRCRAFT</span><strong>'+aircraft+'</strong></div>'+
@@ -288,7 +294,7 @@ async function submitCommunityRequest(e){
   if(from===to){status.textContent="Departure and arrival must be different.";return}
   button.disabled=true;button.textContent="PUBLISHING…";status.textContent="Invio della proposta in corso…";
   try{
-    const body={action:"create",visitorId:communityVisitorId(),from,to,aircraft:$("communityAircraft").value.trim(),notes:$("communityNotes").value.trim()};
+    const body={action:"create",visitorId:communityVisitorId(),from,to,nickname:$("communityNickname").value.trim(),aircraft:$("communityAircraft").value.trim(),notes:$("communityNotes").value.trim()};
     const r=await fetch(COMMUNITY_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let data={};try{data=await r.json()}catch(e){}
     if(!r.ok)throw new Error(data.message||data.error||("HTTP "+r.status));
