@@ -76,7 +76,7 @@ function vhash(value){
 }
 function clean(item,visitor){
   const votes=Array.isArray(item.votes)?item.votes:[];
-  return {id:item.id,from:item.from,to:item.to,aircraft:item.aircraft||"",notes:item.notes||"",createdAt:item.createdAt,voteCount:votes.length,liked:!!visitor&&votes.includes(visitor)};
+  return {id:item.id,from:item.from,to:item.to,nickname:item.nickname||"",aircraft:item.aircraft||"",notes:item.notes||"",createdAt:item.createdAt,voteCount:votes.length,liked:!!visitor&&votes.includes(visitor)};
 }
 function query(req){try{return new URL(req.url,"https://api.invalid").searchParams}catch(_){return new URLSearchParams()}}
 async function ownerToken(req){
@@ -109,16 +109,14 @@ module.exports=async function handler(req,res){
       if(!visitor)return send(res,400,{error:"invalid_visitor"});
       if(action==="create"){
         const from=String(body.from||"").trim().toUpperCase(),to=String(body.to||"").trim().toUpperCase();
+        const nickname=String(body.nickname||"").replace(/[\\u0000-\\u001F\\u007F]/g,"").trim().slice(0,30);
         const aircraft=String(body.aircraft||"").trim().slice(0,80),notes=String(body.notes||"").trim().slice(0,500);
         if(!/^[A-Z0-9]{3,4}$/.test(from)||!/^[A-Z0-9]{3,4}$/.test(to)||from===to)
           return send(res,400,{error:"invalid_route",message:"Enter two different 3- or 4-character airport codes."});
         const result=await mutate(token,doc=>{
-          const recent=doc.requests.find(x=>x&&x.creatorHash===visitor&&Date.now()-new Date(x.createdAt).getTime()<86400000);
-          if(recent)return {noWrite:true,value:{duplicate:true}};
-          const item={id:"rq_"+crypto.randomUUID(),from,to,aircraft,notes,createdAt:new Date().toISOString(),status:"open",creatorHash:visitor,votes:[]};
+          const item={id:"rq_"+crypto.randomUUID(),from,to,nickname,aircraft,notes,createdAt:new Date().toISOString(),status:"open",creatorHash:visitor,votes:[]};
           doc.requests.unshift(item);return {value:{created:true,id:item.id}};
         });
-        if(result.duplicate)return send(res,409,{error:"daily_limit",message:"You have already submitted a suggestion in the last 24 hours."});
         return send(res,201,result);
       }
       if(action==="vote"){
