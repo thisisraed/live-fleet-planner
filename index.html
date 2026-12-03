@@ -1751,7 +1751,7 @@ async function pullFromCloud(){
 let cloudPushTimer=null;
 function scheduleCloudPush(){
   normalizeCloud();if(!db.cloud.autoSync||!getGitHubToken()||!db.cloud.owner||!db.cloud.repo)return;
-  clearTimeout(cloudPushTimer);cloudPushTimer=setTimeout(async()=>{try{cloudStatusEl.textContent="SYNCING…";await githubPushDatabase();cloudStatusEl.textContent=liveFlightPublishStatus(`✓ SYNCED · ${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}`);cloudStatusEl.style.color="var(--ok)";}catch(e){console.error(e);cloudStatusEl.textContent=`SYNC ERROR · ${e.message}`;cloudStatusEl.style.color="var(--danger)";}},1800);
+  clearTimeout(cloudPushTimer);cloudPushTimer=setTimeout(async()=>{try{cloudStatusEl.textContent="SYNCING…";await githubPushDatabase();cloudStatusEl.textContent=liveFlightPublishStatus(`✓ SYNCED · ${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}`);cloudStatusEl.style.color="var(--ok)";}catch(e){console.error(e);cloudStatusEl.textContent=`SYNC ERROR · ${e.message}`;cloudStatusEl.style.color="var(--danger)";}},700);
 }
 async function syncNow(){
   try{
@@ -3275,7 +3275,7 @@ async function pollCloudDatabase(){
   }catch(e){console.error("Cloud polling:",e);cloudStatusEl.textContent=`SYNC ERROR · ${e.message}`;cloudStatusEl.style.color="var(--danger)";}
   finally{cloudPollBusy=false;}
 }
-setInterval(pollCloudDatabase,8000);
+setInterval(pollCloudDatabase,4000);
 setInterval(()=>{if(!document.hidden)loadCommunityInbox(true);},30000);
 setInterval(()=>{const autoDone=autoCompletePastLives();if(autoDone){normalizeCloud();db.cloud.dirty=true;localStorage.setItem(KEY,JSON.stringify(db));scheduleCloudPush();renderAll();}},60000);
 exportBtnEl.onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="live-fleet-planner-backup.json";a.click();URL.revokeObjectURL(a.href)}
