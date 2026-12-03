@@ -1,0 +1,9 @@
+{
+  "name": "raed-community-api",
+  "version": "1.0.3",
+  "private": true,
+  "main": "api/community-requests.js",
+  "engines": {
+    "node": "24.x"
+  }
+}
