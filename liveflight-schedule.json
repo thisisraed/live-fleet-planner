@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T14:27:48.902Z",
+  "updatedAt": "2026-12-07T14:27:56.760Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -538,27 +538,6 @@
       "simbriefType": "",
       "sim": "MSFS 2024",
       "category": "Elicottero",
-      "from": "",
-      "to": "",
-      "route": "",
-      "callsign": "",
-      "distance": "",
-      "ete": "",
-      "cruise": "",
-      "alternate": "",
-      "fuelBlock": "",
-      "briefingUrl": ""
-    },
-    {
-      "id": "davbcrrjehmx3x3938",
-      "date": "2026-12-07T20:30:00.000Z",
-      "status": "planned",
-      "title": "B737",
-      "special": false,
-      "aircraft": "B737",
-      "simbriefType": "",
-      "sim": "MSFS 2024",
-      "category": "Airliner",
       "from": "",
       "to": "",
       "route": "",
