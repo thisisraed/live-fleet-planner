@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T14:27:56.760Z",
+  "updatedAt": "2026-12-07T14:28:46.880Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -538,6 +538,27 @@
       "simbriefType": "",
       "sim": "MSFS 2024",
       "category": "Elicottero",
+      "from": "",
+      "to": "",
+      "route": "",
+      "callsign": "",
+      "distance": "",
+      "ete": "",
+      "cruise": "",
+      "alternate": "",
+      "fuelBlock": "",
+      "briefingUrl": ""
+    },
+    {
+      "id": "n26octqqzoomxdd8iqe",
+      "date": "2026-12-08T19:00:00.000Z",
+      "status": "planned",
+      "title": "Praetor 600",
+      "special": false,
+      "aircraft": "Praetor 600",
+      "simbriefType": "",
+      "sim": "MSFS 2024",
+      "category": "Jet privati",
       "from": "",
       "to": "",
       "route": "",
