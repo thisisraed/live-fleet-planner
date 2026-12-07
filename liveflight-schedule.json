@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T14:27:11.663Z",
+  "updatedAt": "2026-12-07T14:27:48.902Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -529,27 +529,6 @@
       "briefingUrl": ""
     },
     {
-      "id": "uh3u3j0yn5rmx3x3937",
-      "date": "2026-12-01T20:30:00.000Z",
-      "status": "done",
-      "title": "A350",
-      "special": false,
-      "aircraft": "A350",
-      "simbriefType": "A359",
-      "sim": "MSFS 2024",
-      "category": "Airliner",
-      "from": "LIRF",
-      "to": "LEMD",
-      "route": "",
-      "callsign": "",
-      "distance": "",
-      "ete": "",
-      "cruise": "",
-      "alternate": "",
-      "fuelBlock": "",
-      "briefingUrl": ""
-    },
-    {
       "id": "2ndsfeaeuyemx3x3937",
       "date": "2026-12-03T20:30:00.000Z",
       "status": "done",
@@ -592,17 +571,17 @@
       "briefingUrl": ""
     },
     {
-      "id": "9m0dv4i3mr4mx3x3938",
-      "date": "2026-12-08T20:30:00.000Z",
-      "status": "planned",
-      "title": "C750",
+      "id": "uh3u3j0yn5rmx3x3937",
+      "date": "2026-12-09T20:30:00.000Z",
+      "status": "done",
+      "title": "A350",
       "special": false,
-      "aircraft": "C750",
-      "simbriefType": "",
+      "aircraft": "A350",
+      "simbriefType": "A359",
       "sim": "MSFS 2024",
-      "category": "Jet privati",
-      "from": "",
-      "to": "",
+      "category": "Airliner",
+      "from": "LIRF",
+      "to": "LEMD",
       "route": "",
       "callsign": "",
       "distance": "",
