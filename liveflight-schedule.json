@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T17:52:54.076Z",
+  "updatedAt": "2026-12-08T18:46:42.224Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -538,8 +538,8 @@
       "simbriefType": "",
       "sim": "MSFS 2024",
       "category": "Jet privati",
-      "from": "",
-      "to": "",
+      "from": "KPHX",
+      "to": "KASE",
       "route": "",
       "callsign": "",
       "distance": "",
