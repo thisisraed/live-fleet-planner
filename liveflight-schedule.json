@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T18:47:44.871Z",
+  "updatedAt": "2026-12-09T10:31:18.082Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -531,11 +531,11 @@
     {
       "id": "gkevh0smzwgmxddd0ks",
       "date": "2026-12-08T19:00:00.000Z",
-      "status": "planned",
-      "title": "Praetor 600",
+      "status": "done",
+      "title": "PRAETOR 600",
       "special": false,
-      "aircraft": "Praetor 600",
-      "simbriefType": "",
+      "aircraft": "PRAETOR 600",
+      "simbriefType": "E550",
       "sim": "MSFS 2024",
       "category": "Jet privati",
       "from": "KPHX",
