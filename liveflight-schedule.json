@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T14:45:52.994Z",
+  "updatedAt": "2026-12-09T14:46:01.509Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -557,6 +557,27 @@
       "special": false,
       "aircraft": "B777-300",
       "simbriefType": "",
+      "sim": "MSFS 2024",
+      "category": "Airliner",
+      "from": "",
+      "to": "",
+      "route": "",
+      "callsign": "",
+      "distance": "",
+      "ete": "",
+      "cruise": "",
+      "alternate": "",
+      "fuelBlock": "",
+      "briefingUrl": ""
+    },
+    {
+      "id": "acpecmi5tfbmxg8qeg4",
+      "date": "2026-12-15T19:00:00.000Z",
+      "status": "planned",
+      "title": "FENIX A320",
+      "special": false,
+      "aircraft": "FENIX A320",
+      "simbriefType": "A320",
       "sim": "MSFS 2024",
       "category": "Airliner",
       "from": "",
