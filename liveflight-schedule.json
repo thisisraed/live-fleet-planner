@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T21:35:31.172Z",
+  "updatedAt": "2026-12-15T10:00:36.825Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -552,7 +552,7 @@
     {
       "id": "50p6bskpfnumx3x3938",
       "date": "2026-12-14T20:30:00.000Z",
-      "status": "planned",
+      "status": "done",
       "title": "B777-300",
       "special": false,
       "aircraft": "B777-300",
