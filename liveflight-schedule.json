@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T09:37:11.426Z",
+  "updatedAt": "2026-12-16T09:38:35.712Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -613,15 +613,15 @@
       "briefingUrl": ""
     },
     {
-      "id": "y9tyggheczdmx3x3938",
-      "date": "2026-12-24T20:30:00.000Z",
+      "id": "j4gq7hhxscfmxpxu0lq",
+      "date": "2026-12-27T19:00:00.000Z",
       "status": "planned",
-      "title": "AS365",
+      "title": "GLOBAL 6000",
       "special": false,
-      "aircraft": "AS365",
-      "simbriefType": "",
+      "aircraft": "GLOBAL 6000",
+      "simbriefType": "GLEX",
       "sim": "MSFS 2024",
-      "category": "Elicottero",
+      "category": "Jet privati",
       "from": "",
       "to": "",
       "route": "",
