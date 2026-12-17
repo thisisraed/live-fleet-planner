@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T11:40:36.687Z",
+  "updatedAt": "2026-12-17T11:40:46.470Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -557,6 +557,27 @@
       "special": false,
       "aircraft": "B777-300",
       "simbriefType": "",
+      "sim": "MSFS 2024",
+      "category": "Airliner",
+      "from": "",
+      "to": "",
+      "route": "",
+      "callsign": "",
+      "distance": "",
+      "ete": "",
+      "cruise": "",
+      "alternate": "",
+      "fuelBlock": "",
+      "briefingUrl": ""
+    },
+    {
+      "id": "j7k1vnsvuwmxrhmzsj",
+      "date": "2026-12-18T19:00:00.000Z",
+      "status": "planned",
+      "title": "A350",
+      "special": false,
+      "aircraft": "A350",
+      "simbriefType": "A359",
       "sim": "MSFS 2024",
       "category": "Airliner",
       "from": "",
