@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T23:32:56.116Z",
+  "updatedAt": "2026-12-17T23:33:12.011Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -572,7 +572,7 @@
     },
     {
       "id": "j7k1vnsvuwmxrhmzsj",
-      "date": "2026-12-18T19:00:00.000Z",
+      "date": "2026-12-20T19:00:00.000Z",
       "status": "planned",
       "title": "A350",
       "special": false,
@@ -593,7 +593,7 @@
     },
     {
       "id": "j0einybjkcmxrhnlro",
-      "date": "2026-12-20T19:00:00.000Z",
+      "date": "2026-12-21T19:00:00.000Z",
       "status": "planned",
       "title": "PRAETOR 600",
       "special": false,
@@ -601,27 +601,6 @@
       "simbriefType": "E550",
       "sim": "MSFS 2024",
       "category": "Jet privati",
-      "from": "",
-      "to": "",
-      "route": "",
-      "callsign": "",
-      "distance": "",
-      "ete": "",
-      "cruise": "",
-      "alternate": "",
-      "fuelBlock": "",
-      "briefingUrl": ""
-    },
-    {
-      "id": "pvpg51kxamx3x3938",
-      "date": "2026-12-21T20:30:00.000Z",
-      "status": "planned",
-      "title": "A350",
-      "special": false,
-      "aircraft": "A350",
-      "simbriefType": "A359",
-      "sim": "MSFS 2024",
-      "category": "Airliner",
       "from": "",
       "to": "",
       "route": "",
