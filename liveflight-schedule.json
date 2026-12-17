@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T11:40:23.682Z",
+  "updatedAt": "2026-12-17T11:40:36.687Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -551,7 +551,7 @@
     },
     {
       "id": "hdoaq9235omxpxrnc1",
-      "date": "2026-12-20T19:00:00.000Z",
+      "date": "2026-12-17T19:00:00.000Z",
       "status": "planned",
       "title": "B777-300",
       "special": false,
