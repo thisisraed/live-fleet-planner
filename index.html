@@ -3278,6 +3278,10 @@ async function pollCloudDatabase(){
   finally{cloudPollBusy=false;}
 }
 setInterval(pollCloudDatabase,4000);
+const resumeCloudSync=()=>{if(document.visibilityState==="visible")pollCloudDatabase();};
+document.addEventListener("visibilitychange",resumeCloudSync);
+window.addEventListener("focus",resumeCloudSync);
+window.addEventListener("pageshow",resumeCloudSync);
 setInterval(()=>{if(!document.hidden)loadCommunityInbox(true);},30000);
 setInterval(()=>{const autoDone=autoCompletePastLives();if(autoDone){normalizeCloud();db.cloud.dirty=true;localStorage.setItem(KEY,JSON.stringify(db));scheduleCloudPush();renderAll();}},60000);
 exportBtnEl.onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="live-fleet-planner-backup.json";a.click();URL.revokeObjectURL(a.href)}
