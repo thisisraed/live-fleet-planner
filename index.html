@@ -3282,6 +3282,7 @@ const resumeCloudSync=()=>{if(document.visibilityState==="visible")pollCloudData
 document.addEventListener("visibilitychange",resumeCloudSync);
 window.addEventListener("focus",resumeCloudSync);
 window.addEventListener("pageshow",resumeCloudSync);
+window.addEventListener("online",resumeCloudSync);
 setInterval(()=>{if(!document.hidden)loadCommunityInbox(true);},30000);
 setInterval(()=>{const autoDone=autoCompletePastLives();if(autoDone){normalizeCloud();db.cloud.dirty=true;localStorage.setItem(KEY,JSON.stringify(db));scheduleCloudPush();renderAll();}},60000);
 exportBtnEl.onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="live-fleet-planner-backup.json";a.click();URL.revokeObjectURL(a.href)}
@@ -3339,7 +3340,7 @@ load(); normalizeCloud(); normalizeManualData(); renderAll();
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(err=>console.warn("Service worker non registrato",err)));
 }
-setTimeout(async()=>{if(db.cloud?.autoSync && getGitHubToken() && db.cloud.owner && db.cloud.repo){try{if(db.cloud.dirty){cloudStatusEl.textContent="LOCAL CHANGES · PUSH REQUIRED";cloudStatusEl.style.color="var(--warn)";}else{await syncNow();}}catch(e){console.error(e)}}},900);
+setTimeout(async()=>{if(db.cloud?.autoSync && getGitHubToken() && db.cloud.owner && db.cloud.repo){try{if(db.cloud.dirty){cloudStatusEl.textContent="LOCAL CHANGES · RECONCILING CLOUD…";cloudStatusEl.style.color="var(--warn)";await pollCloudDatabase();}else{await syncNow();}}catch(e){console.error(e)}}},900);
 </script>
 
 <style id="fleet-typography-layout-0937">
