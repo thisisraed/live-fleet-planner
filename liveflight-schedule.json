@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T14:52:12.367Z",
+  "updatedAt": "2026-12-21T14:53:30.542Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -580,8 +580,8 @@
       "simbriefType": "A359",
       "sim": "MSFS 2024",
       "category": "Airliner",
-      "from": "",
-      "to": "",
+      "from": "HAAB",
+      "to": "HTKJ",
       "route": "",
       "callsign": "",
       "distance": "",
