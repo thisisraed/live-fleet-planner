@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T13:35:53.627Z",
+  "updatedAt": "2026-12-27T23:39:28.937Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -636,7 +636,7 @@
     {
       "id": "j4gq7hhxscfmxpxu0lq",
       "date": "2026-12-27T19:00:00.000Z",
-      "status": "planned",
+      "status": "done",
       "title": "GLOBAL 6000",
       "special": false,
       "aircraft": "GLOBAL 6000",
