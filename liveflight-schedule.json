@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T09:13:40.652Z",
+  "updatedAt": "2026-12-29T10:55:42.194Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -657,7 +657,7 @@
     {
       "id": "613wq9ooxnamx3x3938",
       "date": "2026-12-28T20:30:00.000Z",
-      "status": "planned",
+      "status": "done",
       "title": "tbm 850",
       "special": false,
       "aircraft": "tbm 850",
