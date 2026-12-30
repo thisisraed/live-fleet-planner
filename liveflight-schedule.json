@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T14:32:14.832Z",
+  "updatedAt": "2026-12-30T14:32:39.063Z",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -664,8 +664,8 @@
       "simbriefType": "",
       "sim": "X-Plane 12",
       "category": "Elicottero",
-      "from": "",
-      "to": "",
+      "from": "LILG",
+      "to": "LIPB",
       "route": "",
       "callsign": "",
       "distance": "",
